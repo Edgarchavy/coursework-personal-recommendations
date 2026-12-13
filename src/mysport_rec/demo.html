@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекомендации MYSPORT</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f8; --card:#fff; --ink:#1c2025; --muted:#646c76; --line:#e1e5e9; --accent:#0d6b5c; --warn:#a64b00; --soft:#eaf3f0; --up:#0d6b5c; --down:#a64b00; --danger:#b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --card:#1d2125; --ink:#eceef0; --muted:#9aa2ab; --line:#30353a; --accent:#49c2ad; --warn:#e8a15d; --soft:#1f2b29; --up:#49c2ad; --down:#e8a15d; --danger:#f97066; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px 0; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { margin:0; font-size:19px; } header p { margin:4px 0 10px; color:var(--muted); font-size:13px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { margin:0; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; background:transparent; color:var(--muted); }
+  nav button[aria-selected="true"] { background:var(--bg); color:var(--ink); border-color:var(--line); }
+  main { padding:16px 20px; max-width:1180px; margin:auto; }
+  .grid { display:grid; grid-template-columns:320px 1fr; gap:16px; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } main { padding:12px 16px; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; min-width:0; }
+  h2 { margin:0 0 6px; font-size:17px; } h3 { margin:14px 0 6px; font-size:14px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 3px; }
+  input,select,textarea { width:100%; padding:8px 10px; font:inherit; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+  textarea { min-height:56px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; } .row > * { flex:1; min-width:140px; }
+  button, .button { display:inline-block; padding:8px 14px; font:inherit; font-size:14px; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; cursor:pointer; margin:10px 6px 0 0; line-height:1.4; }
+  button.ghost, .button.ghost { background:transparent; color:var(--accent); }
+  button.danger { background:transparent; color:var(--danger); border-color:transparent; }
+  button:focus-visible, .button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .link { border:none; background:none; color:var(--accent); padding:0; margin:0 12px 0 0; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .link.danger { color:var(--danger); }
+  .meta { color:var(--muted); font-size:13px; } .note { color:var(--muted); font-size:12px; margin-top:8px; }
+  .error { color:var(--warn); } .muted { color:var(--muted); } .ok-text { color:var(--accent); }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; background:var(--soft); color:var(--accent); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .tag { font-size:11px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; display:inline-block; margin:1px 0; }
+  .tag.warn { border-color:var(--warn); color:var(--warn); } .tag.ok { border-color:var(--accent); color:var(--accent); }
+  .tag.up { border-color:var(--up); color:var(--up); } .tag.down { border-color:var(--down); color:var(--down); }
+  .wrap { overflow-x:auto; }
+  pre { margin:6px 0 0; padding:8px; background:var(--bg); border:1px solid var(--line); border-radius:6px; font-size:12px; overflow:auto; max-height:240px; white-space:pre-wrap; word-break:break-word; }
+  details { margin-top:6px; } summary { cursor:pointer; color:var(--accent); font-size:14px; }
+  details.box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:14px; }
+  details.box > summary { font-weight:600; color:var(--ink); font-size:15px; }
+  [hidden] { display:none !important; }
+  ol.steps { list-style:none; margin:0; padding:0; counter-reset:step; }
+  ol.steps > li { counter-increment:step; position:relative; padding:0 0 14px 34px; }
+  ol.steps > li::before { content:counter(step); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; background:var(--soft); color:var(--accent); font-size:13px; display:grid; place-items:center; font-weight:600; }
+  ol.steps h3 { margin:2px 0 6px; }
+  ul.history { margin:0; padding:0; font-size:13px; max-height:200px; overflow:auto; }
+  ul.history li { display:flex; gap:8px; align-items:center; margin-bottom:4px; list-style:none; }
+  .thumb { width:56px; height:56px; object-fit:contain; border-radius:6px; background:#fff; border:1px solid var(--line); display:inline-grid; place-items:center; font-size:10px; color:var(--muted); text-align:center; vertical-align:middle; flex:none; }
+  .thumb.small { width:36px; height:36px; } td.photo { width:64px; }
+  .why { font-size:12px; color:var(--muted); margin-top:4px; }
+  /* Переключатели-кнопки: один вариант из нескольких */
+  .seg { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg label { margin:0; padding:7px 13px; border:1px solid var(--line); border-radius:99px; color:var(--ink); cursor:pointer; font-size:14px; background:var(--bg); }
+  .seg input:checked + label { border-color:var(--accent); background:var(--soft); color:var(--accent); font-weight:600; }
+  .seg input:focus-visible + label { outline:2px solid var(--accent); outline-offset:2px; }
+  /* Выключатель */
+  .toggle { display:inline-flex; gap:10px; align-items:center; cursor:pointer; font-size:14px; color:var(--ink); margin:0; }
+  .toggle input { position:absolute; opacity:0; width:1px; height:1px; }
+  .toggle .knob { width:40px; height:24px; border-radius:99px; background:var(--line); position:relative; transition:background .15s; flex:none; }
+  .toggle .knob::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 2px rgba(0,0,0,.25); }
+  .toggle input:checked + .knob { background:var(--accent); } .toggle input:checked + .knob::after { transform:translateX(16px); }
+  .toggle input:focus-visible + .knob { outline:2px solid var(--accent); outline-offset:2px; }
+  /* Настройка выдачи */
+  .admin { max-width:860px; margin:0 auto; }
+  .lead { color:var(--muted); font-size:14px; margin:0 0 12px; }
+  .eyebrow { font-size:12px; color:var(--muted); letter-spacing:.03em; }
+  .profile-name { font-size:21px; font-weight:650; margin:2px 0; }
+  .head { display:flex; justify-content:space-between; gap:12px 20px; align-items:flex-start; flex-wrap:wrap; }
+  .head > button { margin:0; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .actions button, .actions .button { margin:0; }
+  .banner { margin-top:14px; padding:10px 14px; border-radius:10px; background:var(--soft); font-size:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .banner button { margin:0; }
+  .cards { display:grid; gap:10px; margin-top:14px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--bg); }
+  .card.current { border-color:var(--accent); }
+  .card h3 { margin:0 0 2px; font-size:15px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .card p { margin:4px 0 0; font-size:13px; color:var(--muted); }
+  .card .actions { margin-top:10px; } .card .actions button { padding:6px 12px; font-size:13px; }
+  .rule-line { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .rule-line:last-child { border-bottom:none; }
+  .rule-line.off .rule-text, .rule-line.off .arrow { opacity:.45; }
+  .arrow { font-weight:700; width:26px; text-align:center; flex:none; font-size:15px; } .arrow.up { color:var(--up); } .arrow.down { color:var(--down); }
+  .rule-text { flex:1; min-width:0; } .rule-text b { font-weight:600; }
+  .empty { color:var(--muted); font-size:14px; padding:14px; border:1px dashed var(--line); border-radius:10px; text-align:center; margin:8px 0 0; }
+  .builder { margin-top:14px; border:1px solid var(--accent); border-radius:12px; padding:16px; background:var(--bg); }
+  .step { padding:12px 0; border-top:1px solid var(--line); } .step:first-of-type { border-top:none; padding-top:0; }
+  .step-title { font-weight:600; font-size:14px; margin-bottom:6px; } .step-title span { color:var(--accent); margin-right:6px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+  .checklist { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:4px 8px; background:var(--card); margin-top:6px; }
+  .checklist label { display:flex; gap:8px; align-items:center; margin:3px 0; color:var(--ink); font-size:14px; cursor:pointer; }
+  .checklist input { width:auto; } .checklist .count { margin-left:auto; color:var(--muted); font-size:12px; }
+  .chips { margin-top:6px; min-height:24px; }
+  .chip { display:inline-flex; align-items:center; padding:2px 2px 2px 10px; border-radius:99px; background:var(--soft); color:var(--accent); font-size:13px; margin:2px 4px 2px 0; }
+  .chip button { margin:0; padding:0 7px; border:none; background:none; color:inherit; cursor:pointer; font-size:15px; line-height:1; }
+  .sentence { margin-top:14px; padding:12px 14px; border-radius:10px; background:var(--soft); font-size:14px; }
+  .sentence b { font-weight:650; }
+  .summary-line { display:flex; gap:16px; flex-wrap:wrap; margin:8px 0 12px; font-size:14px; }
+  .summary-line div { padding:8px 12px; border-radius:8px; background:var(--bg); border:1px solid var(--line); }
+  .summary-line b { font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Рекомендации MYSPORT</h1>
+  <p id="info">Загрузка…</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="request" aria-selected="true">Проверить выдачу</button>
+    <button role="tab" data-tab="admin" aria-selected="false">Настройка выдачи</button>
+    <button role="tab" data-tab="data" aria-selected="false">Данные и API</button>
+  </nav>
+</header>
+<main>
+  <div id="keyBox" hidden>
+    <section><h2>Нужен ключ API</h2>
+      <p class="meta">Приложение запущено с ключом. Введите его, он сохранится только в этой вкладке браузера.</p>
+      <input id="key" type="password" autocomplete="off"><button id="keySave">Продолжить</button>
+    </section>
+  </div>
+
+  <!-- Проверить выдачу: имитация запроса сайта или приложения -->
+  <div class="grid" data-panel="request">
+    <div>
+      <section>
+        <h2>Какой сегодня день</h2>
+        <div class="row" style="align-items:flex-end">
+          <div><input id="today" type="date" aria-label="Какой сегодня день"></div>
+          <div style="flex:none;min-width:0"><button id="todayReset" class="ghost" style="margin-top:0">Последний день данных</button></div>
+        </div>
+        <p class="meta" id="todayNote">Как будто сейчас этот день: популярность, сезон и история покупателя берутся на него.</p>
+      </section>
+      <section>
+        <h2>Кому показываем</h2>
+        <div class="seg" role="radiogroup" aria-label="Кто покупатель">
+          <input type="radio" name="kind" id="kindAnon" value="anon" checked><label for="kindAnon">Без карты</label>
+          <input type="radio" name="kind" id="kindProfile" value="profile"><label for="kindProfile">Только анкета</label>
+          <input type="radio" name="kind" id="kindCard" value="card"><label for="kindCard">Покупатель с картой</label>
+        </div>
+        <div id="profileBox" hidden class="row">
+          <div><label for="sex">Пол</label><select id="sex"><option value="">не указан</option><option value="female">женский</option><option value="male">мужской</option></select></div>
+          <div><label for="age">Возраст</label><select id="age"><option value="">не указан</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option></select></div>
+        </div>
+        <div id="cardBox" hidden>
+          <label for="customerPick">Покупатель из базы</label><select id="customerPick"></select>
+        </div>
+        <details>
+          <summary>Ещё параметры запроса</summary>
+          <div class="row">
+            <div><label for="channel">Откуда запрос</label>
+              <select id="channel"><option value="site">Сайт</option><option value="app">Приложение</option><option value="1c">1С</option></select></div>
+            <div><label for="page">Страница</label>
+              <select id="page"><option value="home">Главная</option><option value="product">Карточка товара</option><option value="cart">Корзина</option></select></div>
+          </div>
+          <div id="contextBox" hidden><label for="context">Товар на карточке (артикул сайта)</label><input id="context"></div>
+          <label for="customer">Другой покупатель (код)</label><input id="customer" placeholder="если нужен не из списка">
+          <label for="size">Размер, выбранный покупателем явно</label><input id="size" placeholder="например, 42">
+        </details>
+        <button id="go">Показать рекомендации</button>
+      </section>
+      <section id="relatedBox" hidden>
+        <h2 id="relatedTitle"></h2>
+        <h3>Похожие</h3><div id="relatedSimilar"></div>
+        <h3>С этим покупают</h3><div id="relatedComplementary"></div>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>Что увидит покупатель</h2>
+        <p class="meta" id="hint">Выберите покупателя слева и нажмите «Показать рекомендации».</p>
+        <ol class="steps" id="steps" hidden>
+          <li><h3>Сайт прислал запрос</h3><div id="stepRequestText" class="meta"></div>
+            <details><summary>Что именно отправлено</summary><pre id="stepRequest"></pre></details></li>
+          <li><h3>История покупателя</h3><div id="stepHistory"></div></li>
+          <li><h3>Как подбирали</h3><div id="stepScore" class="meta"></div></li>
+          <li><h3>Рекомендации</h3>
+            <div class="wrap"><table><thead><tr><th>#</th><th></th><th>Товар и почему он здесь</th><th>Размер</th><th class="num">Цена</th><th class="num" title="Насколько товар подходит относительно первого в списке">Подходит</th></tr></thead><tbody id="result"></tbody></table></div>
+            <p class="note">«Почему здесь» видите только вы: покупателю на сайте это не показывается. «Подходит» — оценка относительно первого товара (100), а не вероятность покупки. Наличие — по снимку копии базы и изменениям после загрузки.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <!-- Настройка выдачи -->
+  <div class="admin" data-panel="admin" hidden>
+    <section>
+      <div class="head">
+        <div>
+          <div class="eyebrow">Сейчас действует</div>
+          <div class="profile-name" id="profileName">…</div>
+          <div class="meta" id="profileSummary"></div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="enabled"><span class="knob"></span><span id="enabledText">Правила работают</span></label>
+      </div>
+      <div class="actions">
+        <button id="openProfiles" class="ghost" aria-expanded="false">Выбрать другой профиль</button>
+        <button id="openSave" class="ghost">Сохранить как профиль</button>
+        <button id="downloadCurrent" class="ghost">Скачать файлом</button>
+        <label class="button ghost" for="uploadProfile" tabindex="0">Загрузить из файла</label>
+        <input type="file" id="uploadProfile" accept=".json,application/json" hidden>
+      </div>
+      <div class="banner" id="undoBar" hidden><span id="undoText"></span><button id="undo" class="ghost">Вернуть как было</button></div>
+      <div id="saveBox" class="builder" hidden>
+        <div class="step-title">Сохранить текущие настройки как профиль</div>
+        <label for="profileTitle">Название</label><input id="profileTitle" placeholder="например, Чёрная пятница">
+        <label for="profileNote">Описание (необязательно)</label><input id="profileNote" placeholder="что в нём особенного">
+        <button id="saveProfile">Сохранить</button><button id="cancelSave" class="ghost">Отмена</button>
+      </div>
+      <div id="profilesBox" hidden>
+        <p class="note">Профиль — это все настройки этой страницы сразу. Сначала нажмите «Сравнить»: увидите, как изменится список. Применённый профиль можно отменить кнопкой «Вернуть как было».</p>
+        <div class="cards" id="profiles"></div>
+      </div>
+      <p class="meta" id="profileMsg" role="status"></p>
+    </section>
+
+    <section id="compareBox" hidden>
+      <div class="head"><h2 id="compareTitle">Как изменится список</h2><button class="ghost" id="closeCompare" style="margin:0">Скрыть</button></div>
+      <div class="seg" role="radiogroup" aria-label="На ком проверить">
+        <input type="radio" name="compareWho" id="cwAnon" value="anon" checked><label for="cwAnon">Покупатель без карты</label>
+        <input type="radio" name="compareWho" id="cwCard" value="card"><label for="cwCard">Покупатель с картой</label>
+      </div>
+      <p class="meta" id="compareFor"></p>
+      <div class="summary-line" id="compareSummary"></div>
+      <div class="wrap"><table><thead><tr><th>#</th><th id="compareNow">Сейчас</th><th id="compareNext">После</th></tr></thead><tbody id="compare"></tbody></table></div>
+      <div id="compareActions"></div>
+    </section>
+
+    <section>
+      <div class="head">
+        <div><h2>Правила</h2><p class="lead">Поднимают нужные товары и опускают ненужные. Товар без наличия или совсем неподходящий покупателю правило не покажет.</p></div>
+        <button id="newRule">+ Добавить правило</button>
+      </div>
+      <div id="rules"></div>
+      <p class="meta" id="rulesMsg" role="status"></p>
+
+      <div id="ruleForm" class="builder" hidden>
+        <div class="step">
+          <div class="step-title"><span>1</span>Что сделать</div>
+          <div class="seg" role="radiogroup" aria-label="Что сделать">
+            <input type="radio" name="power" id="p150" value="1.5"><label for="p150">▲▲ Сильно поднять</label>
+            <input type="radio" name="power" id="p125" value="1.25" checked><label for="p125">▲ Поднять</label>
+            <input type="radio" name="power" id="p075" value="0.75"><label for="p075">▼ Опустить</label>
+            <input type="radio" name="power" id="p050" value="0.5"><label for="p050">▼▼ Сильно опустить</label>
+            <input type="radio" name="power" id="p000" value="0"><label for="p000">✕ Не показывать</label>
+          </div>
+          <div class="hint" id="powerHint"></div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span>2</span>С какими товарами</div>
+          <select id="what" aria-label="С какими товарами"></select>
+          <div id="fieldBox">
+            <input id="valueSearch" placeholder="Найти…" aria-label="Поиск значений" style="margin-top:6px">
+            <div class="checklist" id="values"></div>
+            <div class="chips" id="chosen"></div>
+            <div id="groupSaveBox">
+              <label for="saveAsGroup">Запомнить выбор как группу (необязательно)</label>
+              <input id="saveAsGroup" placeholder="например, Топ-бренды — её можно будет выбрать в других правилах">
+            </div>
+          </div>
+          <div id="groupBox" class="hint" hidden></div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span>3</span>Для кого</div>
+          <div class="seg" role="radiogroup" aria-label="Для кого">
+            <input type="radio" name="audience" id="aAll" value="all" checked><label for="aAll">Для всех</label>
+            <input type="radio" name="audience" id="aAnon" value="anonymous"><label for="aAnon">Только без карты</label>
+            <input type="radio" name="audience" id="aCard" value="card"><label for="aCard">Только с картой</label>
+          </div>
+          <div id="ownBox">
+            <label>Учитывать, покупал ли человек этот бренд</label>
+            <div class="seg" role="radiogroup" aria-label="Свой бренд">
+              <input type="radio" name="own" id="oAny" value="any" checked><label for="oAny">Не важно</label>
+              <input type="radio" name="own" id="oNew" value="new"><label for="oNew">Только если ещё не брал</label>
+              <input type="radio" name="own" id="oOwn" value="own"><label for="oOwn">Только если уже брал</label>
+            </div>
+            <div class="hint">Например, бюджетный бренд можно не показывать тем, кто его не знает, но оставить тем, кто его покупает.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span>4</span>Как долго</div>
+          <div class="seg" role="radiogroup" aria-label="Срок">
+            <input type="radio" name="term" id="tForever" value="forever" checked><label for="tForever">Бессрочно</label>
+            <input type="radio" name="term" id="tUntil" value="until"><label for="tUntil">До даты</label>
+          </div>
+          <div id="untilBox" hidden><label for="end">Действует по</label><input id="end" type="date" style="max-width:220px"></div>
+        </div>
+        <details>
+          <summary>Ещё условия: премиум, новинки, цена, конкретные товары, название</summary>
+          <div class="row">
+            <div><label for="flagPremium">Премиум</label><select id="flagPremium"><option value="">не важно</option><option value="1">только премиум</option><option value="0">кроме премиума</option></select></div>
+            <div><label for="flagNew">Новинка</label><select id="flagNew"><option value="">не важно</option><option value="1">только новинки</option><option value="0">кроме новинок</option></select></div>
+            <div><label for="flagSuper">Суперцена</label><select id="flagSuper"><option value="">не важно</option><option value="1">только суперцена</option><option value="0">кроме суперцены</option></select></div>
+          </div>
+          <div class="row">
+            <div><label for="minPrice">Цена от, руб.</label><input id="minPrice" type="number" min="0"></div>
+            <div><label for="maxPrice">Цена до, руб.</label><input id="maxPrice" type="number" min="0"></div>
+          </div>
+          <label for="itemIds">Только эти товары (артикулы сайта через запятую)</label><textarea id="itemIds"></textarea>
+          <div class="row">
+            <div><label for="ruleName">Название правила</label><input id="ruleName" placeholder="придумается само"></div>
+            <div><label for="funding">Кто платит за продвижение</label>
+              <select id="funding"><option value="own_margin">мы сами</option><option value="supplier">поставщик (нужна пометка «реклама»)</option></select></div>
+          </div>
+        </details>
+        <div class="sentence" id="sentence" role="status"></div>
+        <button id="addRule">Добавить правило</button><button id="preview" class="ghost">Сравнить с текущим списком</button><button id="cancelRule" class="ghost">Отмена</button>
+        <span class="meta" id="ruleMsg" role="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <div><h2>Повторные покупки</h2><p class="lead">Куртку или ботинки человек обычно не покупает себе каждый год. После покупки такие же товары того же пола показываются ему ниже, пока не пройдёт срок. Куртку для жены или подростка это не касается.</p></div>
+        <button id="newCycle" class="ghost">+ Добавить</button>
+      </div>
+      <div id="cycles"></div>
+      <div id="cycleForm" class="builder" hidden>
+        <div class="step">
+          <div class="step-title"><span>1</span>Какие товары</div>
+          <select id="cycleWhat" aria-label="Для каких товаров"></select>
+          <div id="cycleFieldBox">
+            <input id="cycleSearch" placeholder="Найти…" aria-label="Поиск значений" style="margin-top:6px">
+            <div class="checklist" id="cycleValues"></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span>2</span>Через сколько человек обычно покупает такое снова</div>
+          <div class="seg" role="radiogroup" aria-label="Срок">
+            <input type="radio" name="cycleDays" id="cd90" value="90"><label for="cd90">3 месяца</label>
+            <input type="radio" name="cycleDays" id="cd180" value="180"><label for="cd180">Полгода</label>
+            <input type="radio" name="cycleDays" id="cd365" value="365" checked><label for="cd365">Год</label>
+            <input type="radio" name="cycleDays" id="cd730" value="730"><label for="cd730">Два года</label>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-title"><span>3</span>Насколько опускать до конца срока</div>
+          <div class="seg" role="radiogroup" aria-label="Сила">
+            <input type="radio" name="cyclePower" id="cpSoft" value="soft"><label for="cpSoft">Немного ниже</label>
+            <input type="radio" name="cyclePower" id="cpStrong" value="strong" checked><label for="cpStrong">Заметно ниже</label>
+            <input type="radio" name="cyclePower" id="cpHide" value="hide"><label for="cpHide">Почти не показывать</label>
+          </div>
+        </div>
+        <button id="addCycle">Добавить</button><button id="cancelCycle" class="ghost">Отмена</button> <span class="meta" id="cycleMsg" role="status"></span>
+      </div>
+    </section>
+
+    <details class="box">
+      <summary id="groupsTitle">Группы</summary>
+      <p class="meta">Группа — набор значений под общим названием, например «Топ-бренды»: Nike, Adidas, Puma. Её создают при добавлении правила. Пока группа используется в правиле, удалить её нельзя.</p>
+      <div id="groups"></div>
+      <span class="meta" id="groupMsg" role="status"></span>
+    </details>
+
+    <details class="box">
+      <summary>Ограничения списка (для опытных)</summary>
+      <p class="meta">Защита от перекоса: даже сильные правила не превратят рекомендации в рекламную витрину.</p>
+      <div class="row">
+        <div><label for="brandMax">Не больше товаров одного бренда из 10</label><input id="brandMax" type="number" min="1" max="10"></div>
+        <div><label for="boostMax">Не больше поднятых правилами товаров из 10</label><input id="boostMax" type="number" min="1" max="10"></div>
+      </div>
+      <button id="saveLimits" class="ghost">Сохранить ограничения</button> <span class="meta" id="limitsMsg" role="status"></span>
+    </details>
+  </div>
+
+  <!-- Данные и API -->
+  <div class="grid" data-panel="data" hidden>
+    <div>
+      <section>
+        <h2>Отправить как из 1С</h2>
+        <label for="buyCustomer">Покупатель</label><input id="buyCustomer">
+        <label for="buyProduct">SKU (product_id)</label><input id="buyProduct">
+        <button id="buy">Отправить покупку</button>
+        <label for="stockProduct" style="margin-top:14px">SKU (product_id)</label><input id="stockProduct">
+        <label for="stockValue">Доступно</label><input id="stockValue" type="number" min="0" value="0">
+        <button id="sendStock" class="ghost">Отправить остаток</button>
+        <p class="meta" id="dataMsg"></p>
+        <p class="note">Изменения пишутся в журнал приложения и переживают перезапуск. В 1С они не попадают.</p>
+      </section>
+      <section>
+        <h2>Состояние</h2>
+        <pre id="status"></pre>
+        <button class="ghost" id="refreshStatus">Обновить</button>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>API для 1С</h2>
+        <p class="meta">Приложение слушает только этот компьютер. Если задан ключ, его передают в заголовке <code>X-Api-Key</code>. Тело и ответ — JSON в UTF-8.</p>
+        <div class="wrap"><table>
+          <thead><tr><th>Метод</th><th>Адрес</th><th>Зачем</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td><code>/v1/recommendations</code></td><td>Список рекомендаций. Тело: <code>customer_id</code> или <code>sex</code>/<code>age_band</code>, <code>page</code>, <code>context_item</code>, <code>top_k</code>, <code>requested_size</code>, <code>channel</code></td></tr>
+            <tr><td>GET</td><td><code>/v1/customers/{id}/history</code></td><td>История покупателя так, как её видит модель</td></tr>
+            <tr><td>GET</td><td><code>/v1/items/{id}/similar</code>, <code>/complementary</code></td><td>Похожие и «С этим покупают» для карточки</td></tr>
+            <tr><td>POST</td><td><code>/v1/events/purchases</code></td><td>Новые покупки пачкой: <code>{"events":[{"event_id","customer_id","product_id"}]}</code>. Повтор с тем же <code>event_id</code> не задваивается</td></tr>
+            <tr><td>POST</td><td><code>/v1/stock</code></td><td>Остатки пачкой: <code>{"rows":[{"product_id","available"}]}</code></td></tr>
+            <tr><td>POST</td><td><code>/v1/items</code></td><td>Новый товар без продаж: вектор считается без обучения</td></tr>
+            <tr><td>GET/POST</td><td><code>/v1/rules</code>, <code>/v1/rules/preview</code>, <code>/v1/rules/options</code></td><td>Правила и группы, предпросмотр, значения реквизитов</td></tr>
+            <tr><td>GET/POST</td><td><code>/v1/profiles</code>, <code>/{id}/apply</code>, <code>/{id}/export</code>, <code>/import</code></td><td>Профили правил: список, применить, выгрузить и загрузить файлом</td></tr>
+            <tr><td>GET</td><td><code>/v1/status</code>, <code>/health</code></td><td>Версии, дата данных, число изменений; проверка, что приложение живо</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Последний запрос с этой страницы</h3>
+        <pre id="curl">Отправьте запрос на вкладке «Проверить выдачу».</pre>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (value, digits = 0) => value == null ? '—' : Number(value).toLocaleString('ru-RU', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const radio = name => document.querySelector(`input[name="${name}"]:checked`).value;
+const setRadio = (name, value) => { const input = document.querySelector(`input[name="${name}"][value="${value}"]`); if (input) input.checked = true; };
+const fmtDate = text => text ? new Date(text + 'T00:00:00').toLocaleDateString('ru-RU') : '—';
+const SOURCE = {popular:'популярно у похожих покупателей сейчас', trend:'сейчас в спросе', similar:'похожий', complementary:'докупают к купленному', bought_together:'покупают вместе', other_color:'другой цвет купленного'};
+const SIZE = {matches:'ваш размер', unknown:'', sizeless:'', other_size:'вашего размера нет'};
+const SCENARIO = {anonymous:'Покупатель без карты: популярное у таких же покупателей сейчас', profile:'Есть только анкета: модель по полу и возрасту', history:'Есть история покупок: модель по интересам покупателя, плюс другой цвет купленного и товар, который докупают вместе'};
+const CHANNEL = {site:'сайт', app:'приложение', '1c':'1С', demo:'страница'};
+const PAGE = {home:'главная', product:'карточка товара', cart:'корзина'};
+const store = {get: k => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }};
+let asOf = null, rulesState = null, lastRequest = null, options = null, profilesState = [];
+
+async function api(path, init = {}) {
+  const key = store.get('apiKey');
+  const headers = {...(init.headers || {}), ...(key ? {'X-Api-Key': key} : {})};
+  const response = await fetch(path, {...init, headers});
+  if (response.status === 401) { $('keyBox').hidden = false; throw new Error('нужен ключ API'); }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail || response.statusText));
+  return data;
+}
+const post = (path, body) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+// Картинка с сайта MYSPORT; если её нет или она не загрузилась — заглушка вместо битой иконки.
+const thumb = (url, small) => url && url.startsWith('https://')
+  ? `<img class="thumb${small ? ' small' : ''}" loading="lazy" alt="" src="${esc(url)}" onerror="this.outerHTML='<span class=&quot;thumb${small ? ' small' : ''}&quot;>нет фото</span>'">`
+  : `<span class="thumb${small ? ' small' : ''}">нет фото</span>`;
+const fail = (target, error) => { $(target).innerHTML = `<span class="error">${esc(error.message)}</span>`; };
+const done = (target, text) => { $(target).innerHTML = `<span class="ok-text">${esc(text)}</span>`; setTimeout(() => { if ($(target).textContent === text) $(target).textContent = ''; }, 5000); };
+const button = (label, action, kind = 'link') => { const b = document.createElement('button'); b.className = kind; b.textContent = label; b.onclick = action; return b; };
+function toggle(checked, label, action) {
+  const wrap = document.createElement('label'); wrap.className = 'toggle'; wrap.title = checked ? 'Выключить' : 'Включить';
+  wrap.innerHTML = `<input type="checkbox"${checked ? ' checked' : ''} aria-label="${esc(label)}"><span class="knob"></span>`;
+  wrap.querySelector('input').onchange = event => action(event.target.checked);
+  return wrap;
+}
+
+// --- вкладки ---
+document.querySelectorAll('nav button').forEach(tab => tab.onclick = () => {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b === tab));
+  document.querySelectorAll('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== tab.dataset.tab);
+  if (tab.dataset.tab === 'admin') loadRules();
+  if (tab.dataset.tab === 'data') loadStatus();
+});
+
+// --- проверить выдачу ---
+const kind = () => radio('kind');
+function syncForm() {
+  $('profileBox').hidden = kind() !== 'profile';
+  $('cardBox').hidden = kind() !== 'card';
+  $('contextBox').hidden = $('page').value !== 'product';
+}
+document.querySelectorAll('input[name="kind"]').forEach(input => input.onchange = syncForm);
+$('page').onchange = syncForm;
+function buildRequest() {
+  const body = {channel:$('channel').value, page:$('page').value, top_k:10};
+  if ($('page').value === 'product' && $('context').value.trim()) body.context_item = $('context').value.trim();
+  if ($('size').value.trim()) body.requested_size = $('size').value.trim();
+  if (kind() === 'profile') { if ($('sex').value) body.sex = $('sex').value; if ($('age').value) body.age_band = $('age').value; }
+  if (kind() === 'card') body.customer_id = $('customer').value.trim() || $('customerPick').value;
+  return body;
+}
+// Почему товар в списке — только для этой страницы: источник, правила (по названиям), цикл покупки, размер.
+function whyText(card, scenario) {
+  const parts = [];
+  if (card.source === 'neural') parts.push(scenario === 'history' ? 'похож на покупки этого человека' : 'подходит по полу и возрасту');
+  else parts.push(SOURCE[card.source] || card.source);
+  const names = rulesState ? Object.fromEntries(rulesState.rules.map(r => [r.id, r])) : {};
+  (card.rules || []).forEach(id => { const rule = names[id]; const up = rule ? rule.multiplier > 1 : card.rule_multiplier > 1;
+    parts.push(`<span class="tag ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${esc(rule ? rule.name : 'правило ' + id)}</span>`); });
+  if (card.cycle) parts.push('<span class="tag warn">▼ такой уже покупал недавно</span>');
+  if (card.size_status === 'other_size') parts.push('<span class="tag warn">▼ его размера нет</span>');
+  return parts.map((p, i) => i === 0 ? esc(p) : p).join(' ');
+}
+async function run() {
+  const body = buildRequest();
+  lastRequest = body;
+  $('hint').hidden = true; $('steps').hidden = false;
+  $('stepRequestText').textContent = `${CHANNEL[body.channel]}, ${PAGE[body.page]}${body.customer_id ? ', покупатель с картой' : body.sex || body.age_band ? ', покупатель с анкетой' : ', покупатель без карты'}`;
+  $('stepRequest').textContent = 'POST /v1/recommendations\n' + JSON.stringify(body, null, 2);
+  $('curl').textContent = `POST http://127.0.0.1:${location.port || 80}/v1/recommendations\nContent-Type: application/json\n\n${JSON.stringify(body, null, 2)}`;
+  try {
+    if (body.customer_id) {
+      const history = await api(`/v1/customers/${encodeURIComponent(body.customer_id)}/history?limit=12`);
+      $('stepHistory').innerHTML = !history.known ? '<span class="meta">Такого покупателя нет в данных, подбор как для покупателя без карты.</span>' :
+        `<p class="meta">Всего покупок: ${num(history.purchases)}. Последние:</p><ul class="history">` +
+        history.items.map(p => `<li>${thumb(p.image, true)}<span>${esc(p.title)} <span class="tag ${p.after_load ? 'ok' : ''}">${p.after_load ? 'только что' : p.days_ago + ' дн. назад'}</span></span></li>`).join('') + '</ul>';
+    } else {
+      $('stepHistory').innerHTML = '<span class="meta">Карты нет, история не нужна.</span>';
+    }
+    if (!rulesState) rulesState = await api('/v1/rules');
+    const data = await post('/v1/recommendations', body);
+    $('stepScore').innerHTML = `<span class="pill">${esc(SCENARIO[data.scenario])}</span><br>Ответ за ${num(data.timings_ms.total, 0)} мс${data.rules_enabled ? '' : ' · правила выключены'}`;
+    const rows = $('result'); rows.innerHTML = '';
+    if (!data.recommendations.length) rows.insertRow().innerHTML = '<td colspan="6" class="meta">Подходящих товаров нет: например, выбранного размера нет в наличии.</td>';
+    data.recommendations.forEach((card, i) => {
+      const row = rows.insertRow();
+      const size = SIZE[card.size_status] && card.size_status !== 'other_size' ? `<br><span class="tag">${esc(SIZE[card.size_status])}</span>` : '';
+      row.innerHTML = `<td class="num">${i + 1}</td><td class="photo">${thumb(card.image)}</td>
+        <td>${esc(card.title)}<br><span class="tag">${esc(card.brand)}</span> <span class="tag">${esc(card.type)}</span>
+        <div class="why">Почему здесь: ${whyText(card, data.scenario)}</div><div class="actions" style="margin-top:4px"></div></td>
+        <td>${esc(card.size)}${size}</td><td class="num">${num(card.price)}</td><td class="num">${num(card.match_index)}</td>`;
+      const actions = row.querySelector('.actions');
+      actions.append(button('похожие и докупают', () => related(card)));
+      if (body.customer_id) actions.append(button('купить', async () => { await post('/v1/events/purchases', {events:[{event_id:'page-' + Date.now(), customer_id:body.customer_id, product_id:card.product_id}]}); run(); }));
+      actions.append(button('нет в наличии', async () => { await post('/v1/stock', {rows:[{product_id:card.product_id, available:0}]}); run(); }));
+    });
+  } catch (error) { fail('stepScore', error); }
+}
+async function related(card) {
+  const customer = lastRequest && lastRequest.customer_id ? `?customer_id=${encodeURIComponent(lastRequest.customer_id)}` : '';
+  const list = items => items.length ? '<ul class="history">' + items.map(c => `<li>${thumb(c.image, true)}<span>${esc(c.title)} <span class="tag">${num(c.price)}</span></span></li>`).join('') + '</ul>' : '<p class="meta">Подходящих товаров нет.</p>';
+  try {
+    const [similar, complementary] = await Promise.all([api(`/v1/items/${encodeURIComponent(card.item_id)}/similar${customer}`), api(`/v1/items/${encodeURIComponent(card.item_id)}/complementary${customer}`)]);
+    $('relatedTitle').textContent = card.title;
+    $('relatedSimilar').innerHTML = list(similar.items);
+    $('relatedComplementary').innerHTML = list(complementary.items);
+    $('relatedBox').hidden = false;
+    $('relatedBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+  } catch (error) { fail('relatedTitle', error); $('relatedBox').hidden = false; }
+}
+$('go').onclick = run;
+
+// «Как будто сегодня» другая дата: сервис пересчитывает популярность, сезон и историю на этот день.
+function showDate(status) {
+  asOf = status.as_of;
+  $('today').value = status.as_of; $('today').min = status.date_range[0]; $('today').max = status.date_range[1];
+  $('todayReset').hidden = !status.date_simulated;
+  $('todayNote').innerHTML = status.date_simulated
+    ? `Выбрана дата ${esc(status.as_of)}. Наличие не учитывается: остатки есть только на ${esc(status.date_range[1])}. Модель обучена на всех данных, поэтому это показ поведения, а не проверка точности.`
+    : 'Как будто сейчас этот день: популярность, сезон и история покупателя берутся на него.';
+  const end = new Date(asOf); end.setDate(end.getDate() + 30); $('end').value = end.toISOString().slice(0, 10);
+}
+async function setToday(value) {
+  $('todayNote').textContent = 'Пересчитываю на выбранную дату…';
+  try {
+    const status = await post('/v1/demo/date', {date: value});
+    showDate(status);
+    if (!$('steps').hidden) run();
+    if (rulesState) loadRules();
+  } catch (error) { fail('todayNote', error); }
+}
+$('today').onchange = () => { if ($('today').value) setToday($('today').value); };
+$('todayReset').onclick = () => setToday(null);
+
+// --- настройка выдачи: тексты правил ---
+// Ключ условия в правиле → ключ значений в /v1/rules/options и понятное название.
+const FIELDS = [['brands', 'brand', 'Бренд'], ['tpg2', 'tpg2', 'Тип товара'], ['tpg1', 'tpg1', 'Группа товаров'], ['tg', 'tg', 'Товарная группа'],
+                ['price_level', 'price_level', 'Цена в своём типе'], ['gender', 'gender', 'Пол'], ['season', 'season', 'Сезон'], ['sport', 'sport', 'Вид спорта'], ['year', 'year', 'Год коллекции']];
+const FIELD_TITLE = Object.fromEntries(FIELDS.map(([key, , title]) => [key, title]));
+const PRICE_LEVEL = {low:'дешёвые', mid:'средние', high:'дорогие'};
+const POWER = {1.5:['▲▲', 'Сильно поднять', 'up', 'Товары получат в 1,5 раза больше веса и окажутся заметно выше.'],
+               1.25:['▲', 'Поднять', 'up', 'Товары получат в 1,25 раза больше веса: чуть выше, если они и так подходят покупателю.'],
+               0.75:['▼', 'Опустить', 'down', 'Товары получат 0,75 веса и окажутся чуть ниже.'],
+               0.5:['▼▼', 'Сильно опустить', 'down', 'Вес вдвое меньше: товары будут появляться заметно реже.'],
+               0:['✕', 'Не показывать', 'down', 'Товары исчезнут из всех подборок: личной, популярного, «Похожие» и «С этим покупают».']};
+let selected = new Set();
+
+const short = values => values.length > 5 ? values.slice(0, 5).join(', ') + ` и ещё ${values.length - 5}` : values.join(', ');
+const label = (key, value) => key === 'price_level' ? PRICE_LEVEL[value] || value : value;
+function powerOf(multiplier) {
+  const close = Object.keys(POWER).map(Number).reduce((a, b) => Math.abs(b - multiplier) < Math.abs(a - multiplier) ? b : a);
+  const [arrow, word, side] = POWER[close];
+  return {arrow, word: Math.abs(close - multiplier) < 0.01 ? word : (multiplier > 1 ? 'Поднять' : 'Опустить') + ` ×${num(multiplier, 2)}`, side};
+}
+function whatText(match) {
+  const parts = [];
+  if (match.groups) parts.push(match.groups.length > 1 ? `группы «${match.groups.join('», «')}»` : `группа «${match.groups[0]}»`);
+  FIELDS.forEach(([key]) => { if (match[key]) parts.push(key === 'price_level' ? `${short(match[key].map(v => PRICE_LEVEL[v]))} в своём типе` : `${FIELD_TITLE[key].toLowerCase()}: ${short(match[key])}`); });
+  if (match.premium !== undefined) parts.push(match.premium ? 'премиум' : 'не премиум');
+  if (match.new !== undefined) parts.push(match.new ? 'новинки' : 'не новинки');
+  if (match.super_price !== undefined) parts.push(match.super_price ? 'суперцена' : 'не суперцена');
+  if (match.min_price !== undefined) parts.push(`цена от ${num(match.min_price)}`);
+  if (match.max_price !== undefined) parts.push(`цена до ${num(match.max_price)}`);
+  if (match.item_ids) parts.push(`товары: ${short(match.item_ids)}`);
+  return parts.join(', ');
+}
+function audienceText(match) {
+  const s = match.scenarios;
+  let text = !s ? 'для всех' : s.length === 1 && s[0] === 'anonymous' ? 'только без карты' : s.length === 1 && s[0] === 'history' ? 'покупателям с историей покупок'
+    : s.length === 2 && !s.includes('anonymous') ? 'только с картой' : s.length === 2 && !s.includes('history') ? 'тем, у кого ещё нет покупок' : 'для ' + s.map(x => ({anonymous:'без карты', profile:'с анкетой', history:'с историей'})[x]).join(', ');
+  if (match.own_brand === true) text += ', если этот бренд человек уже брал';
+  if (match.own_brand === false) text += ', если этот бренд человек ещё не брал';
+  return text;
+}
+function ruleStatus(rule) {
+  if (rule.enabled === false) return '<span class="tag">выключено</span>';
+  if (rule.active) return '';
+  return rule.end && rule.end < asOf ? '<span class="tag">закончилось</span>' : '<span class="tag">ещё не началось</span>';
+}
+
+// --- профили ---
+function profileBase(version) { return (version || '').split('@')[0].split('+')[0]; }
+function knownProfile(id) { return profilesState.find(p => p.id === id && !p.previous); }
+function activeTitle() {
+  if (!rulesState) return '…';
+  const id = (rulesState.version || '').split('@')[0];
+  if (rulesState.version === 'neutral') return 'Без продвижения';
+  const profile = knownProfile(profileBase(rulesState.version));
+  if (profile) return `«${profile.name}»` + (id.includes('+') ? ' с вашими правками' : '');
+  return 'Свои настройки';
+}
+function renderProfileBar() {
+  $('profileName').textContent = activeTitle();
+  const n = rulesState.rules.length, active = rulesState.rules.filter(r => r.active).length, cycles = (rulesState.cycles || []).filter(c => c.enabled).length;
+  $('profileSummary').textContent = `Правил: ${n}${active !== n ? ` (действуют ${active})` : ''} · повторных покупок: ${cycles} · групп: ${(rulesState.groups || []).length}`;
+  $('enabled').checked = rulesState.enabled;
+  $('enabledText').textContent = rulesState.enabled ? 'Правила работают' : 'Правила выключены';
+}
+function renderProfiles() {
+  const box = $('profiles'); box.innerHTML = '';
+  const current = profileBase(rulesState.version);
+  profilesState.forEach(profile => {
+    const card = document.createElement('div');
+    const isCurrent = !profile.previous && profile.id === current;
+    card.className = 'card' + (isCurrent ? ' current' : '');
+    card.innerHTML = `<h3>${esc(profile.previous ? '↶ ' + profile.name : profile.name)}${profile.builtin ? ' <span class="tag">готовый</span>' : ''}${isCurrent ? ' <span class="tag ok">сейчас действует</span>' : ''}</h3>
+      ${profile.description ? `<p>${esc(profile.description)}</p>` : ''}
+      <p>Правил: ${profile.rules} · групп: ${profile.groups}${profile.created_at && !profile.builtin ? ' · сохранён ' + esc(new Date(profile.created_at).toLocaleString('ru-RU', {dateStyle:'short', timeStyle:'short'})) : ''}</p>
+      <div class="actions"></div>`;
+    const actions = card.querySelector('.actions');
+    actions.append(button('Сравнить', () => compareProfile(profile), 'ghost'));
+    actions.append(button(profile.previous ? 'Вернуть' : 'Применить', () => applyProfile(profile), ''));
+    actions.append(button('Скачать', () => download(profile.id).catch(error => fail('profileMsg', error)), 'ghost'));
+    if (!profile.builtin) actions.append(button('Удалить', async () => {
+      if (!confirm(`Удалить профиль «${profile.name}»? Действующие сейчас правила не изменятся.`)) return;
+      try { await api(`/v1/profiles/${encodeURIComponent(profile.id)}`, {method:'DELETE'}); await loadProfiles(); done('profileMsg', 'Профиль удалён.'); } catch (error) { fail('profileMsg', error); }
+    }, 'danger'));
+    box.append(card);
+  });
+}
+async function loadProfiles() {
+  const data = await api('/v1/profiles');
+  profilesState = data.profiles;
+  renderProfileBar(); renderProfiles();
+}
+async function applyProfile(profile) {
+  const text = profile.previous ? 'Вернуть правила, которые были до последнего применения профиля?' : `Применить профиль «${profile.name}»? Текущие правила сохранятся, к ним можно будет вернуться одной кнопкой.`;
+  if (!confirm(text)) return;
+  try {
+    await post(`/v1/profiles/${encodeURIComponent(profile.id)}/apply`, {});
+    await loadRules();
+    $('undoBar').hidden = profile.previous;
+    $('undoText').textContent = `Применён профиль «${profile.name}».`;
+    done('profileMsg', profile.previous ? 'Прежние правила возвращены.' : 'Профиль применён и уже действует.');
+  } catch (error) { fail('profileMsg', error); }
+}
+$('undo').onclick = async () => { const previous = profilesState.find(p => p.previous); if (previous) { await applyProfile(previous); $('undoBar').hidden = true; } };
+async function download(id) {
+  const key = store.get('apiKey');
+  const response = await fetch(`/v1/profiles/${encodeURIComponent(id)}/export`, {headers: key ? {'X-Api-Key': key} : {}});
+  if (!response.ok) throw new Error('Не удалось скачать: ' + response.status);
+  const blob = await response.blob();
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = ((response.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'mysport-rules.json';
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+$('downloadCurrent').onclick = () => download('current').catch(error => fail('profileMsg', error));
+$('openProfiles').onclick = () => { const open = $('profilesBox').hidden; $('profilesBox').hidden = !open; $('openProfiles').setAttribute('aria-expanded', open); $('saveBox').hidden = true; };
+$('openSave').onclick = () => { $('saveBox').hidden = false; $('profilesBox').hidden = true; $('profileTitle').focus(); };
+$('cancelSave').onclick = () => { $('saveBox').hidden = true; };
+$('saveProfile').onclick = async () => {
+  const name = $('profileTitle').value.trim();
+  if (!name) return fail('profileMsg', new Error('Введите название профиля.'));
+  try {
+    await post('/v1/profiles', {name, description:$('profileNote').value.trim()});
+    $('profileTitle').value = ''; $('profileNote').value = ''; $('saveBox').hidden = true;
+    await loadProfiles(); $('profilesBox').hidden = false;
+    done('profileMsg', `Сохранено как «${name}». Профиль можно скачать файлом и загрузить в другом месте.`);
+  } catch (error) { fail('profileMsg', error); }
+};
+$('uploadProfile').onchange = async event => {
+  const file = event.target.files[0]; event.target.value = '';
+  if (!file) return;
+  try {
+    const profile = await post('/v1/profiles/import', JSON.parse(await file.text()));
+    await loadProfiles(); $('profilesBox').hidden = false;
+    done('profileMsg', `Загружен профиль «${profile.name}». Он ещё не действует: нажмите «Сравнить», затем «Применить».`);
+  } catch (error) { fail('profileMsg', error instanceof SyntaxError ? new Error('Файл не похож на JSON профиля.') : error); }
+};
+document.querySelector('label[for="uploadProfile"]').onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); $('uploadProfile').click(); } };
+
+// --- сравнение «сейчас / после» ---
+let compareJob = null;
+function sampleCustomer() {
+  if (radio('compareWho') === 'anon') return {};
+  return {customer_id: $('customer').value.trim() || $('customerPick').value};
+}
+async function showCompare(nowBody, nextBody, title, nextTitle, actions) {
+  compareJob = {nowBody, nextBody, title, nextTitle, actions};
+  const customer = sampleCustomer();
+  $('compareTitle').textContent = title; $('compareNext').textContent = nextTitle;
+  $('compareFor').textContent = customer.customer_id ? `Пример: покупатель с картой, выбранный на вкладке «Проверить выдачу» (${customer.customer_id.slice(3, 11)}…).` : 'Пример: покупатель без карты, главная страница.';
+  $('compareBox').hidden = false;
+  $('compare').innerHTML = '<tr><td colspan="3" class="meta">Считаю…</td></tr>';
+  const [now, next] = await Promise.all([post('/v1/rules/preview', {body:nowBody, customer}), post('/v1/rules/preview', {body:nextBody, customer})]);
+  const before = now.after, after = next.after;
+  const avg = list => { const prices = list.map(c => c.price).filter(p => p != null); return prices.length ? prices.reduce((a, b) => a + b, 0) / prices.length : null; };
+  const fresh = after.filter(a => !before.some(b => b.item_id === a.item_id)).length;
+  $('compareSummary').innerHTML = `<div>Средняя цена: <b>${num(avg(before))}</b> → <b>${num(avg(after))}</b></div><div>Новых товаров в десятке: <b>${fresh}</b></div><div>Брендов: <b>${new Set(before.map(c => c.brand)).size}</b> → <b>${new Set(after.map(c => c.brand)).size}</b></div>`;
+  $('compare').innerHTML = Array.from({length: Math.max(before.length, after.length)}, (_, i) => { const c = before[i], a = after[i];
+    const cell = (card, mark) => card ? `${thumb(card.image, true)} ${esc(card.title)} <span class="tag">${esc(card.brand)}</span> <span class="tag">${num(card.price)}</span>${mark}` : '—';
+    const isNew = a && !before.some(b => b.item_id === a.item_id) ? ' <span class="tag ok">новый</span>' : '';
+    return `<tr><td class="num">${i + 1}</td><td>${cell(c, '')}</td><td>${cell(a, isNew)}</td></tr>`; }).join('');
+  $('compareActions').innerHTML = ''; if (actions) actions.forEach(a => $('compareActions').append(a));
+  $('compareBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+document.querySelectorAll('input[name="compareWho"]').forEach(input => input.onchange = () => { if (compareJob) showCompare(compareJob.nowBody, compareJob.nextBody, compareJob.title, compareJob.nextTitle, compareJob.actions).catch(error => fail('compareFor', error)); });
+$('closeCompare').onclick = () => { $('compareBox').hidden = true; compareJob = null; };
+async function compareProfile(profile) {
+  try {
+    const full = await api(`/v1/profiles/${encodeURIComponent(profile.id)}`);
+    await showCompare(ruleSet(rulesState.rules), full.rules, `Как изменится список с профилем «${profile.name}»`, `С профилем «${profile.name}»`,
+                      [button(profile.previous ? 'Вернуть эти правила' : 'Применить этот профиль', () => applyProfile(profile), '')]);
+  } catch (error) { fail('profileMsg', error); }
+}
+
+// --- правила ---
+function fieldValues(key) {
+  if (!options) return [];
+  if (key === 'price_level') return ['high', 'mid', 'low'].map(v => ({value:v, text:`${PRICE_LEVEL[v]} для своего типа`, items:(options.price_level || {})[v]}));
+  const field = FIELDS.find(f => f[0] === key);
+  return field && options[field[1]] ? options[field[1]].values.map(v => ({value:v.value, text:v.value, items:v.items})) : [];
+}
+function fillWhat() {
+  const groups = (rulesState && rulesState.groups) || [];
+  const current = $('what').value;
+  $('what').innerHTML = `<optgroup label="Выбрать значения">${FIELDS.map(([key, , title]) => `<option value="field:${key}">${title}</option>`).join('')}</optgroup>`
+    + (groups.length ? `<optgroup label="Мои группы">${groups.map(g => `<option value="group:${esc(g.name)}">${esc(g.name)}</option>`).join('')}</optgroup>` : '');
+  $('what').value = [...$('what').options].some(o => o.value === current) ? current : 'field:brands';
+  syncWhat();
+}
+function syncWhat() {
+  const [type, value] = $('what').value.split(/:(.*)/s);
+  $('fieldBox').hidden = type !== 'field';
+  $('groupBox').hidden = type !== 'group';
+  $('groupSaveBox').hidden = value === 'price_level';
+  if (type === 'group') {
+    const group = rulesState.groups.find(g => g.name === value);
+    $('groupBox').textContent = group ? `${FIELD_TITLE[group.field] || group.field}: ${short(group.values)}` : '';
+  } else {
+    selected = new Set(); $('valueSearch').value = ''; renderValues();
+  }
+  updateSentence();
+}
+function renderValues() {
+  const key = $('what').value.split(':')[1];
+  const text = $('valueSearch').value.toLowerCase();
+  const values = fieldValues(key).filter(v => v.text.toLowerCase().includes(text));
+  $('values').innerHTML = values.map(v => `<label><input type="checkbox" data-value="${esc(v.value)}"${selected.has(v.value) ? ' checked' : ''}>${esc(v.text)}${v.items != null ? `<span class="count">${num(v.items)} тов.</span>` : ''}</label>`).join('')
+    || '<p class="meta">Ничего не найдено.</p>';
+  $('values').querySelectorAll('input').forEach(input => input.onchange = () => {
+    input.checked ? selected.add(input.dataset.value) : selected.delete(input.dataset.value);
+    showChosen();
+  });
+  showChosen();
+}
+function showChosen() {
+  const key = $('what').value.split(':')[1];
+  $('chosen').innerHTML = selected.size ? '' : '<span class="hint">Отметьте одно или несколько значений.</span>';
+  [...selected].forEach(value => {
+    const chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = label(key, value);
+    chip.append(button('×', () => { selected.delete(value); renderValues(); }, ''));
+    chip.lastChild.setAttribute('aria-label', 'Убрать ' + value);
+    $('chosen').append(chip);
+  });
+  updateSentence();
+}
+function syncAudience() { $('ownBox').hidden = radio('audience') === 'anonymous'; updateSentence(); }
+function updateSentence() {
+  $('powerHint').textContent = POWER[Number(radio('power'))][3];
+  try {
+    const {rule} = buildRule();
+    const power = powerOf(rule.multiplier);
+    $('sentence').innerHTML = `Получится: <b>${esc(power.arrow)} ${esc(power.word)}</b> — ${esc(whatText(rule.match))} — ${esc(audienceText(rule.match))} — ${rule.end ? 'по ' + esc(fmtDate(rule.end)) : 'бессрочно'}.`;
+  } catch (error) { $('sentence').innerHTML = `<span class="meta">${esc(error.message)}</span>`; }
+}
+document.querySelectorAll('#ruleForm input, #ruleForm select, #ruleForm textarea').forEach(input => input.addEventListener('change', () => { if (input.id !== 'valueSearch') updateSentence(); }));
+$('what').onchange = syncWhat;
+$('valueSearch').oninput = renderValues;
+document.querySelectorAll('input[name="audience"]').forEach(input => input.onchange = syncAudience);
+document.querySelectorAll('input[name="term"]').forEach(input => input.onchange = () => { $('untilBox').hidden = radio('term') !== 'until'; updateSentence(); });
+
+function renderRules() {
+  const box = $('rules'); box.innerHTML = '';
+  if (!rulesState.rules.length) { box.innerHTML = '<p class="empty">Правил нет — рекомендации строит только модель. Нажмите «+ Добавить правило» или выберите готовый профиль.</p>'; return; }
+  [...rulesState.rules].sort((a, b) => b.multiplier - a.multiplier).forEach(rule => {
+    const power = powerOf(rule.multiplier);
+    const line = document.createElement('div'); line.className = 'rule-line' + (rule.enabled === false ? ' off' : '');
+    line.innerHTML = `<div class="arrow ${power.side}">${power.arrow}</div>
+      <div class="rule-text"><b>${esc(power.word)}</b> — ${esc(whatText(rule.match))}
+      <div class="meta">${esc(audienceText(rule.match))} · ${rule.end ? 'по ' + esc(fmtDate(rule.end)) : 'бессрочно'}${rule.funding === 'supplier' ? ' · платит поставщик' : ''} ${ruleStatus(rule)}</div></div>`;
+    line.append(toggle(rule.enabled !== false, `Правило «${rule.name}»`, on => saveRules(rulesState.rules.map(r => r.id === rule.id ? {...r, enabled:on} : r), undefined, 'rulesMsg')));
+    line.append(button('удалить', () => { if (confirm(`Удалить правило «${rule.name}»? Если оно может понадобиться, лучше просто выключить его.`)) saveRules(rulesState.rules.filter(r => r.id !== rule.id), undefined, 'rulesMsg'); }, 'link danger'));
+    box.append(line);
+  });
+}
+
+async function loadRules() {
+  try {
+    rulesState = await api('/v1/rules');
+    $('brandMax').value = Math.round(rulesState.max_brand_share * 10); $('boostMax').value = Math.round(rulesState.max_boosted_share * 10);
+    renderRules(); renderGroups(); renderCycles(); fillCycleWhat();
+    if ($('ruleForm').hidden) fillWhat();
+    await loadProfiles();
+  } catch (error) { fail('rulesMsg', error); }
+}
+
+// --- повторные покупки ---
+const CYCLE_POWER = {soft:'немного ниже', strong:'заметно ниже', hide:'почти не показывать'};
+const CYCLE_FIELDS = FIELDS.filter(([key]) => ['tpg2', 'tpg1', 'tg', 'season'].includes(key));
+const daysText = days => ({90:'3 месяца', 180:'полгода', 365:'год', 730:'два года'})[days] || `${days} дн.`;
+let cycleSelected = new Set();
+function plainCycle(cycle) { return {id:cycle.id, name:cycle.name, days:cycle.days, match:cycle.match, power:cycle.power, enabled:cycle.enabled}; }
+function renderCycles() {
+  const cycles = rulesState.cycles || [];
+  $('cycles').innerHTML = cycles.length ? '' : '<p class="empty">Не задано: после покупки такой же тип опускается только на 30 дней.</p>';
+  cycles.forEach(cycle => {
+    const line = document.createElement('div'); line.className = 'rule-line' + (cycle.enabled ? '' : ' off');
+    line.innerHTML = `<div class="arrow down">↻</div><div class="rule-text"><b>${esc(cycle.name || whatText(cycle.match))}</b>
+      <div class="meta">${esc(whatText(cycle.match))} · снова покупают примерно через ${esc(daysText(cycle.days))} · до этого ${esc(CYCLE_POWER[cycle.power])}</div></div>`;
+    line.append(toggle(cycle.enabled, cycle.name, on => saveRules(rulesState.rules, undefined, 'cycleMsg', cycles.map(c => c.id === cycle.id ? {...c, enabled:on} : c))));
+    line.append(button('удалить', () => { if (confirm(`Удалить «${cycle.name || whatText(cycle.match)}»?`)) saveRules(rulesState.rules, undefined, 'cycleMsg', cycles.filter(c => c.id !== cycle.id)); }, 'link danger'));
+    $('cycles').append(line);
+  });
+}
+function fillCycleWhat() {
+  const groups = ((rulesState && rulesState.groups) || []).filter(g => ['tpg2', 'tpg1', 'tg', 'season'].includes(g.field));
+  const current = $('cycleWhat').value;
+  $('cycleWhat').innerHTML = `<optgroup label="Выбрать значения">${CYCLE_FIELDS.map(([key, , title]) => `<option value="field:${key}">${title}</option>`).join('')}</optgroup>`
+    + (groups.length ? `<optgroup label="Мои группы">${groups.map(g => `<option value="group:${esc(g.name)}">${esc(g.name)}</option>`).join('')}</optgroup>` : '');
+  $('cycleWhat').value = [...$('cycleWhat').options].some(o => o.value === current) ? current : 'field:tpg2';
+  syncCycleWhat();
+}
+function syncCycleWhat() {
+  $('cycleFieldBox').hidden = !$('cycleWhat').value.startsWith('field:');
+  cycleSelected = new Set(); $('cycleSearch').value = ''; renderCycleValues();
+}
+function renderCycleValues() {
+  const key = $('cycleWhat').value.split(':')[1];
+  const text = $('cycleSearch').value.toLowerCase();
+  $('cycleValues').innerHTML = fieldValues(key).filter(v => v.text.toLowerCase().includes(text))
+    .map(v => `<label><input type="checkbox" data-value="${esc(v.value)}"${cycleSelected.has(v.value) ? ' checked' : ''}>${esc(v.text)}<span class="count">${num(v.items)} тов.</span></label>`).join('')
+    || '<p class="meta">Ничего не найдено.</p>';
+  $('cycleValues').querySelectorAll('input').forEach(input => input.onchange = () => { input.checked ? cycleSelected.add(input.dataset.value) : cycleSelected.delete(input.dataset.value); });
+}
+$('cycleWhat').onchange = syncCycleWhat;
+$('cycleSearch').oninput = renderCycleValues;
+$('newCycle').onclick = () => { $('cycleForm').hidden = false; fillCycleWhat(); $('cycleWhat').focus(); };
+$('cancelCycle').onclick = () => { $('cycleForm').hidden = true; };
+$('addCycle').onclick = async () => {
+  const [type, value] = $('cycleWhat').value.split(/:(.*)/s);
+  const match = type === 'group' ? {groups:[value]} : cycleSelected.size ? {[value]:[...cycleSelected]} : null;
+  if (!match) return fail('cycleMsg', new Error('Отметьте хотя бы одно значение.'));
+  const cycle = {id:'c' + Date.now(), name:whatText(match), days:Number(radio('cycleDays')), power:radio('cyclePower'), match, enabled:true};
+  if (await saveRules(rulesState.rules, undefined, 'cycleMsg', [...(rulesState.cycles || []), cycle])) { $('cycleForm').hidden = true; done('cycleMsg', 'Добавлено и уже действует.'); }
+};
+
+function renderGroups() {
+  const groups = rulesState.groups || [];
+  $('groupsTitle').textContent = `Группы (${groups.length})`;
+  const used = new Set([...rulesState.rules, ...(rulesState.cycles || [])].flatMap(r => r.match.groups || []));
+  $('groups').innerHTML = groups.length ? '' : '<p class="meta">Групп пока нет.</p>';
+  groups.forEach(group => {
+    const line = document.createElement('div'); line.className = 'rule-line';
+    line.innerHTML = `<div class="rule-text"><b>${esc(group.name)}</b><div class="meta">${esc(FIELD_TITLE[group.field] || group.field)}: ${esc(short(group.values))}</div></div>`;
+    if (!used.has(group.name)) line.append(button('удалить', () => saveRules(rulesState.rules, groups.filter(g => g.name !== group.name), 'groupMsg'), 'link danger'));
+    else line.insertAdjacentHTML('beforeend', '<span class="meta">в правиле</span>');
+    $('groups').append(line);
+  });
+}
+function plain(rule) { return {id:rule.id, name:rule.name, start:rule.start, end:rule.end || null, multiplier:rule.multiplier, match:rule.match, funding:rule.funding, enabled:rule.enabled !== false}; }
+// Версия правил помнит, от какого профиля они пошли: «premium-demo+edit@…» показывается как «профиль с вашими правками».
+function nextVersion() {
+  const base = profileBase(rulesState.version);
+  return `${knownProfile(base) ? base + '+edit' : 'admin'}@${new Date().toISOString().slice(0, 19)}`;
+}
+function ruleSet(rules, groups, cycles) {
+  return {version:nextVersion(), enabled:$('enabled').checked, rules:rules.map(plain),
+          groups:groups || rulesState.groups || [], cycles:(cycles || rulesState.cycles || []).map(plainCycle), relevance_floor:rulesState.relevance_floor,
+          max_brand_share:Math.min(Math.max(Number($('brandMax').value) || 5, 1), 10) / 10, max_boosted_share:Math.min(Math.max(Number($('boostMax').value) || 3, 1), 10) / 10};
+}
+async function saveRules(rules, groups, target = 'ruleMsg', cycles) {
+  try { await post('/v1/rules', ruleSet(rules, groups, cycles)); await loadRules(); done(target, 'Сохранено, уже действует.'); return true; }
+  catch (error) { fail(target, error); await loadRules(); return false; }
+}
+// Собирает правило из формы; если нужно, заодно создаёт группу из выбранных значений.
+function buildRule() {
+  const match = {}, groups = [...((rulesState && rulesState.groups) || [])];
+  const [type, value] = $('what').value.split(/:(.*)/s);
+  if (type === 'group') match.groups = [value];
+  else if (selected.size) {
+    const name = $('saveAsGroup').value.trim();
+    if (name && value !== 'price_level') {
+      const others = groups.filter(g => g.name !== name);
+      groups.length = 0; groups.push(...others, {name, field:value, values:[...selected]});
+      match.groups = [name];
+    } else match[value] = [...selected];
+  }
+  [['flagPremium', 'premium'], ['flagNew', 'new'], ['flagSuper', 'super_price']].forEach(([id, key]) => { if ($(id).value !== '') match[key] = $(id).value === '1'; });
+  if ($('minPrice').value !== '') match.min_price = Number($('minPrice').value);
+  if ($('maxPrice').value !== '') match.max_price = Number($('maxPrice').value);
+  const ids = $('itemIds').value.split(/[\s,;]+/).filter(Boolean);
+  if (ids.length) match.item_ids = ids;
+  if (!Object.keys(match).length) throw new Error('Выберите товары в шаге 2.');
+  const audience = radio('audience');
+  if (audience === 'anonymous') match.scenarios = ['anonymous'];
+  if (audience === 'card') match.scenarios = ['profile', 'history'];
+  const own = radio('own');
+  if (audience !== 'anonymous' && own !== 'any') {
+    match.own_brand = own === 'own';
+    if (own === 'own') match.scenarios = ['history'];  // «уже брал» бывает только у покупателя с историей
+  }
+  const end = radio('term') === 'until' ? $('end').value : null;
+  if (radio('term') === 'until' && !end) throw new Error('Укажите дату окончания или выберите «Бессрочно».');
+  const multiplier = Number(radio('power'));
+  const name = $('ruleName').value.trim() || `${POWER[multiplier][1]}: ${whatText(match)}`;
+  return {rule:{id:'r' + Date.now(), name, start:asOf, end, multiplier, match, funding:$('funding').value, enabled:true}, groups};
+}
+function resetForm() {
+  selected = new Set(); $('saveAsGroup').value = ''; $('ruleName').value = ''; $('itemIds').value = ''; $('minPrice').value = ''; $('maxPrice').value = '';
+  ['flagPremium', 'flagNew', 'flagSuper'].forEach(id => $(id).value = ''); setRadio('power', '1.25'); setRadio('audience', 'all'); setRadio('own', 'any'); setRadio('term', 'forever');
+  $('untilBox').hidden = true; syncAudience(); fillWhat();
+}
+$('newRule').onclick = () => { resetForm(); $('ruleForm').hidden = false; $('ruleForm').scrollIntoView({behavior:'smooth', block:'nearest'}); };
+$('cancelRule').onclick = () => { $('ruleForm').hidden = true; $('ruleMsg').textContent = ''; };
+$('addRule').onclick = async () => {
+  try {
+    const {rule, groups} = buildRule();
+    if (await saveRules([...rulesState.rules, rule], groups, 'rulesMsg')) { $('ruleForm').hidden = true; done('rulesMsg', `Правило «${rule.name}» добавлено и уже действует.`); }
+  } catch (error) { fail('ruleMsg', error); }
+};
+$('preview').onclick = async () => {
+  try {
+    const {rule, groups} = buildRule();
+    await showCompare(ruleSet(rulesState.rules), ruleSet([...rulesState.rules, rule], groups), 'Как изменится список с новым правилом', 'С новым правилом',
+                      [button('Добавить это правило', () => $('addRule').click(), '')]);
+  } catch (error) { fail('ruleMsg', error); }
+};
+$('enabled').onchange = () => saveRules(rulesState.rules, undefined, 'profileMsg');
+$('saveLimits').onclick = () => saveRules(rulesState.rules, undefined, 'limitsMsg');
+
+// --- данные ---
+async function loadStatus() {
+  try { $('status').textContent = JSON.stringify(await api('/v1/status'), null, 2); } catch (error) { $('status').textContent = 'Ошибка: ' + error.message; }
+}
+$('refreshStatus').onclick = loadStatus;
+$('buy').onclick = async () => {
+  try {
+    const result = await post('/v1/events/purchases', {events:[{event_id:'page-' + Date.now(), customer_id:$('buyCustomer').value.trim(), product_id:$('buyProduct').value.trim()}]});
+    $('dataMsg').textContent = result.accepted ? 'Покупка принята.' : `Не принята: ${JSON.stringify(result)}`; loadStatus();
+  } catch (error) { fail('dataMsg', error); }
+};
+$('sendStock').onclick = async () => {
+  try { await post('/v1/stock', {rows:[{product_id:$('stockProduct').value.trim(), available:Number($('stockValue').value)}]}); $('dataMsg').textContent = 'Остаток принят.'; loadStatus(); }
+  catch (error) { fail('dataMsg', error); }
+};
+
+// --- запуск ---
+$('keySave').onclick = () => { store.set('apiKey', $('key').value); $('keyBox').hidden = true; start(); };
+async function start() {
+  try {
+    const status = await api('/v1/status');
+    const changes = Object.values(status.changes_since_load).reduce((a, b) => a + b, 0);
+    $('info').textContent = `Данные копии базы по ${status.date_range[1]} · товаров ${num(status.items)}${changes ? ` · изменений после загрузки ${num(changes)}` : ''}`;
+    showDate(status);
+    const customers = await api('/v1/demo/customers');
+    $('customerPick').innerHTML = customers.customers.map(c => `<option value="${esc(c.customer_id)}">${esc(c.customer_id.slice(3, 11))}… — ${c.lines} покупок, последняя ${c.last_day_offset} дн. назад</option>`).join('');
+    options = await api('/v1/rules/options');
+    await loadRules();
+  } catch (error) { $('info').innerHTML = `<span class="error">${esc(error.message)}</span>`; }
+}
+syncForm();
+start();
+</script>
+</body>
+</html>

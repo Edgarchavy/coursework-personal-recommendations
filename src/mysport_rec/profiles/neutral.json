@@ -1,0 +1,35 @@
+{
+ "format": "mysport-rec-profile",
+ "format_version": 1,
+ "id": "neutral",
+ "name": "Без продвижения",
+ "description": "Только модель: никаких правил продвижения, цикл повторной покупки верхней одежды по умолчанию.",
+ "created_at": "2026-11-25T00:00:00",
+ "rules": {
+  "version": "profile-neutral",
+  "enabled": true,
+  "rules": [],
+  "groups": [],
+  "cycles": [
+   {
+    "id": "default-outerwear",
+    "name": "Верхняя одежда и зимняя обувь",
+    "days": 365,
+    "power": "strong",
+    "match": {
+     "tpg2": [
+      "Куртка утеплённая",
+      "Куртка-пуховик",
+      "Ветровка",
+      "Куртка-софтшелл",
+      "Ботинки",
+      "Сапоги"
+     ]
+    }
+   }
+  ],
+  "max_brand_share": 0.5,
+  "max_boosted_share": 0.3,
+  "relevance_floor": 0.05
+ }
+}

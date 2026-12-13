@@ -1,0 +1,215 @@
+{
+ "format": "mysport-rec-profile",
+ "format_version": 1,
+ "id": "premium-demo",
+ "name": "Демо: дорогие бренды",
+ "description": "Обувь и одежда впереди, аксессуары ниже, инвентарь в самом низу. Известные бренды выше. Бюджетные бренды не показываются тем, кто их не покупал; тем, кто их берёт, — показываются, но ниже. Дешёвые товары своего типа немного ниже. Недавно купленные кроссовки, кеды и верхнюю одежду тот же человек снова не видит.",
+ "created_at": "2026-11-25T00:00:00",
+ "rules": {
+  "version": "profile-premium-demo",
+  "enabled": true,
+  "max_brand_share": 0.5,
+  "max_boosted_share": 1.0,
+  "relevance_floor": 0.05,
+  "groups": [
+   {
+    "name": "Топ-бренды",
+    "field": "brands",
+    "values": [
+     "Nike",
+     "Adidas",
+     "Puma",
+     "Columbia",
+     "JORDAN",
+     "Jack Wolfskin",
+     "Salomon",
+     "Asics",
+     "Converse",
+     "NORTHLAND",
+     "Merrell",
+     "K-Swiss",
+     "Mizuno",
+     "CAT",
+     "Uvex",
+     "Völkl",
+     "Wilson",
+     "Speedo",
+     "Select",
+     "Mikasa",
+     "Molten"
+    ]
+   },
+   {
+    "name": "Бюджетные бренды",
+    "field": "brands",
+    "values": [
+     "Demix",
+     "Joss",
+     "Termit",
+     "Outventure",
+     "Atemi",
+     "STARFIT",
+     "25DEGREES",
+     "Nordway",
+     "Stern",
+     "Insane",
+     "Jögel",
+     "Basefit",
+     "Roxel",
+     "Cyclotech",
+     "Ridex",
+     "Berger"
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "id": "budget-new",
+    "name": "Не показывать бюджетные бренды без истории покупок",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0,
+    "match": {
+     "groups": [
+      "Бюджетные бренды"
+     ],
+     "scenarios": [
+      "anonymous",
+      "profile"
+     ]
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "budget-unknown",
+    "name": "Не показывать бюджетный бренд, который покупатель не брал",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0,
+    "match": {
+     "groups": [
+      "Бюджетные бренды"
+     ],
+     "scenarios": [
+      "history"
+     ],
+     "own_brand": false
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "budget-own",
+    "name": "Опустить бюджетный бренд, который покупатель уже брал",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0.75,
+    "match": {
+     "groups": [
+      "Бюджетные бренды"
+     ],
+     "scenarios": [
+      "history"
+     ],
+     "own_brand": true
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "top-brands",
+    "name": "Поднять топ-бренды",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 1.25,
+    "match": {
+     "groups": [
+      "Топ-бренды"
+     ]
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "wear",
+    "name": "Поднять обувь и одежду",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 1.25,
+    "match": {
+     "tg": [
+      "Обувь",
+      "Одежда"
+     ]
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "accessories",
+    "name": "Опустить аксессуары",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0.6,
+    "match": {
+     "tg": [
+      "Аксессуары"
+     ]
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "equipment",
+    "name": "Сильно опустить инвентарь",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0.5,
+    "match": {
+     "tg": [
+      "Инвентарь"
+     ]
+    },
+    "funding": "own_margin"
+   },
+   {
+    "id": "cheap",
+    "name": "Опустить дешёвые товары своего типа",
+    "start": "2020-01-01",
+    "end": null,
+    "multiplier": 0.75,
+    "match": {
+     "price_level": [
+      "low"
+     ]
+    },
+    "funding": "own_margin"
+   }
+  ],
+  "cycles": [
+   {
+    "id": "default-outerwear",
+    "name": "Верхняя одежда и зимняя обувь",
+    "days": 365,
+    "power": "strong",
+    "match": {
+     "tpg2": [
+      "Куртка утеплённая",
+      "Куртка-пуховик",
+      "Ветровка",
+      "Куртка-софтшелл",
+      "Ботинки",
+      "Сапоги"
+     ]
+    }
+   },
+   {
+    "id": "sneakers",
+    "name": "Кроссовки и кеды",
+    "days": 180,
+    "power": "soft",
+    "match": {
+     "tpg1": [
+      "Кроссовки",
+      "Кеды"
+     ]
+    }
+   }
+  ]
+ }
+}
